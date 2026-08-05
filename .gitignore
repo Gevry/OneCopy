@@ -1,0 +1,34 @@
+# ─── Rust Build Artifacts (HUGE sizes, do not upload) ─────────────────────────
+/target/
+**/*.rs.bk
+*.pdb
+
+# ─── Python Virtual Environment & Cache ───────────────────────────────────────
+/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# ─── Node.js / React Frontend Dependencies ───────────────────────────────────
+**/node_modules/
+**/dist/
+**/.vite/
+**/.eslintcache
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ─── OneCopy Runtime Test Storage & Sample Data ───────────────────────────────
+/chunks/
+/manifests/
+/restored/
+/test_data/
+*.chunk
+
+# ─── Editor & OS System Files ────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
