@@ -101,19 +101,23 @@ fn cmd_store(path: &Path) {
     }
 }
 
+fn collect_files(dir: &Path, entries: &mut Vec<PathBuf>) {
+    if let Ok(rd) = fs::read_dir(dir) {
+        for entry in rd.filter_map(|e| e.ok()) {
+            let path = entry.path();
+            if path.is_dir() {
+                collect_files(&path, entries);
+            } else if path.is_file() {
+                entries.push(path);
+            }
+        }
+    }
+}
+
 /// Process all files in a directory and print an aggregate summary.
 fn store_folder(dir: &Path) {
-    let entries: Vec<PathBuf> = match fs::read_dir(dir) {
-        Ok(rd) => rd
-            .filter_map(|e| e.ok())
-            .map(|e| e.path())
-            .filter(|p| p.is_file())
-            .collect(),
-        Err(e) => {
-            eprintln!("error: failed to read directory: {e}");
-            process::exit(1);
-        }
-    };
+    let mut entries = Vec::new();
+    collect_files(dir, &mut entries);
 
     if entries.is_empty() {
         eprintln!("warning: no files found in {}", dir.display());
