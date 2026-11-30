@@ -32,3 +32,6 @@ pnpm-debug.log*
 *.swo
 .DS_Store
 Thumbs.db
+
+# Large local test files (5 x ~84 MB), too big for GitHub
+/Sample_Data/
